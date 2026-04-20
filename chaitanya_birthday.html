@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 A Little Something For You!</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff6b9d 0%, #ff8c42 30%, #ffd166 60%, #ff6b9d 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 6s ease infinite;
+    font-family: 'Quicksand', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    opacity: 0;
+    border-radius: 2px;
+    animation: confettiFall linear infinite;
+    pointer-events: none;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* SCREEN BASE */
+  .screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    animation: fadeIn 0.6s ease;
+  }
+  .screen.active { display: flex; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* CARD */
+  .card {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-radius: 28px;
+    padding: 50px 40px;
+    box-shadow: 0 20px 60px rgba(255,107,157,0.35), 0 0 0 2px rgba(255,255,255,0.6);
+    max-width: 440px;
+    width: 100%;
+  }
+
+  /* QUESTION SCREEN */
+  .question-emoji { font-size: 60px; animation: bounce 1.5s infinite; }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+  .question-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #d63068;
+    margin: 20px 0 10px;
+    line-height: 1.2;
+  }
+  .question-sub {
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: 30px;
+  }
+  .btn-yes {
+    background: linear-gradient(135deg, #ff6b9d, #ff4081);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 48px;
+    font-size: 1.2rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255,64,129,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-yes:hover { transform: scale(1.05); box-shadow: 0 12px 30px rgba(255,64,129,0.5); }
+  .btn-yes:active { transform: scale(0.97); }
+
+  /* TAP SCREEN */
+  .tap-hint {
+    font-size: 1.1rem;
+    color: #e03070;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .tap-counter {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: #d63068;
+    line-height: 1;
+    margin-bottom: 10px;
+    transition: transform 0.1s;
+  }
+  .tap-counter.pop { animation: popAnim 0.2s ease; }
+  @keyframes popAnim {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.35); }
+    100% { transform: scale(1); }
+  }
+  .tap-sub { font-size: 0.9rem; color: #aaa; margin-top: 8px; }
+  .gift-btn-wrap { width: 100%; }
+  .gift-tap-box {
+    width: 130px;
+    height: 130px;
+    background: linear-gradient(135deg, #ff6b9d, #ff8c42);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    cursor: pointer;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(255,107,157,0.45);
+    transition: transform 0.1s, box-shadow 0.1s;
+    border: none;
+    outline: none;
+  }
+  .gift-tap-box:active { transform: scale(0.9); box-shadow: 0 4px 15px rgba(255,107,157,0.3); }
+
+  /* GIFT SCREEN */
+  .gift-box-container {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 30px;
+    cursor: pointer;
+  }
+  .gift-box {
+    font-size: 120px;
+    line-height: 1;
+    transition: transform 0.3s;
+    display: inline-block;
+  }
+  .gift-box.shake {
+    animation: shakeBox 0.5s ease;
+  }
+  @keyframes shakeBox {
+    0%,100% { transform: rotate(0deg); }
+    20%     { transform: rotate(-8deg) scale(1.1); }
+    40%     { transform: rotate(8deg) scale(1.1); }
+    60%     { transform: rotate(-6deg); }
+    80%     { transform: rotate(6deg); }
+  }
+
+  /* BURST SCREEN */
+  .burst-emoji {
+    font-size: 80px;
+    animation: spinBurst 0.6s ease;
+    display: block;
+    margin-bottom: 20px;
+  }
+  @keyframes spinBurst {
+    0%   { transform: scale(0) rotate(-180deg); opacity: 0; }
+    80%  { transform: scale(1.2) rotate(10deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  .burst-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #d63068;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .burst-title span { font-style: italic; color: #ff8c42; }
+  .burst-msg {
+    font-size: 1rem;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+  .stars-row { font-size: 1.6rem; letter-spacing: 4px; animation: twinkle 1.2s infinite alternate; }
+  @keyframes twinkle {
+    from { opacity: 0.6; transform: scale(1); }
+    to   { opacity: 1;   transform: scale(1.1); }
+  }
+  .floating-hearts {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; overflow: hidden;
+  }
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatHeart linear infinite;
+    bottom: -30px;
+    opacity: 0;
+  }
+  @keyframes floatHeart {
+    0%   { transform: translateY(0) scale(0.5); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CONFETTI -->
+<div id="confettiContainer"></div>
+<div class="floating-hearts" id="heartsContainer"></div>
+
+<!-- SCREEN 1: Question -->
+<div class="screen active" id="screen1">
+  <div class="card">
+    <div class="question-emoji">🎉</div>
+    <h1 class="question-title">Hey there,<br>are you the Birthday Girl? 🎀</h1>
+    <p class="question-sub">Tap the button to find out what's waiting for you!</p>
+    <button class="btn-yes" onclick="goToTap()">Yes, that's me! 🙋‍♀️</button>
+  </div>
+</div>
+
+<!-- SCREEN 2: Tap twice -->
+<div class="screen" id="screen2">
+  <div class="card">
+    <p class="tap-hint">Tap the gift box twice to open it!</p>
+    <div class="tap-counter" id="tapCounter">2</div>
+    <p class="tap-sub">taps remaining</p>
+    <br>
+    <button class="gift-tap-box" id="giftTapBtn" onclick="handleTap()">🎁</button>
+  </div>
+</div>
+
+<!-- SCREEN 3: Gift box (click to burst) -->
+<div class="screen" id="screen3">
+  <div class="card">
+    <p class="tap-hint">Your gift is here — tap to open! 🎊</p>
+    <div class="gift-box-container" onclick="burstOpen()">
+      <div class="gift-box" id="giftBox">🎁</div>
+    </div>
+    <p class="tap-sub">Go on, don't be shy...</p>
+  </div>
+</div>
+
+<!-- SCREEN 4: Burst / Final -->
+<div class="screen" id="screen4">
+  <div class="card">
+    <span class="burst-emoji">🎂</span>
+    <h1 class="burst-title">Happiest Birthday,<br><span>Chaitanya!</span> 🌟</h1>
+    <p class="burst-msg">
+      May your day be as bright, beautiful,<br>
+      and full of joy as you make every day<br>
+      for the people around you. 💖
+    </p>
+    <div class="stars-row">✨🎈🎀🎊🎈✨</div>
+  </div>
+</div>
+
+<script>
+  let tapCount = 0;
+
+  // === CONFETTI ===
+  function spawnConfetti() {
+    const container = document.getElementById('confettiContainer');
+    const colors = ['#ff6b9d','#ff8c42','#ffd166','#06d6a0','#118ab2','#ffffff','#ff4081'];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.width = (6 + Math.random() * 10) + 'px';
+      c.style.height = (6 + Math.random() * 10) + 'px';
+      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      c.style.animationDuration = (3 + Math.random() * 4) + 's';
+      c.style.animationDelay = (Math.random() * 5) + 's';
+      c.style.opacity = 1;
+      container.appendChild(c);
+    }
+  }
+
+  function spawnHearts() {
+    const container = document.getElementById('heartsContainer');
+    const emojis = ['💖','💕','🌸','✨','💫','🎉','💝'];
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.animationDuration = (5 + Math.random() * 6) + 's';
+      h.style.animationDelay = (Math.random() * 8) + 's';
+      h.style.fontSize = (14 + Math.random() * 20) + 'px';
+      container.appendChild(h);
+    }
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function goToTap() {
+    showScreen('screen2');
+  }
+
+  function handleTap() {
+    tapCount++;
+    const counter = document.getElementById('tapCounter');
+    const remaining = 2 - tapCount;
+
+    counter.classList.remove('pop');
+    void counter.offsetWidth; // reflow
+    counter.classList.add('pop');
+
+    if (remaining > 0) {
+      counter.textContent = remaining;
+    } else {
+      setTimeout(() => showScreen('screen3'), 300);
+    }
+  }
+
+  function burstOpen() {
+    const box = document.getElementById('giftBox');
+    box.classList.add('shake');
+    setTimeout(() => {
+      spawnConfetti();
+      spawnHearts();
+      showScreen('screen4');
+    }, 500);
+  }
+</script>
+</body>
+</html>
